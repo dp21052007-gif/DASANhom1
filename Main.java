@@ -48,11 +48,44 @@ public class Main {
     }
 
     private static void Add_Update_Map(){
-        String A = checkInput("Hay nhap dia diem A: ");
-        String B = checkInput("Hay nhap dia diem B: ");
+        String A = checkInput("Hay nhap ten diem A: ");
+        String B = checkInput("Hay nhap ten diem B: ");
         double distance = checkDistance("Hay nhap khoang cach (km): ");
-        System.out.printf("Cap nhat duong di: ")
+        // TODO (Nguoi 1): int u = g.addNode(a); int v = g.addNode(b); g.addRoad(u, v, w);
+        System.out.println("Them duong tu " + A + " den " + B + ", khoang cach: " + distance + " km");
+    }
 
+    private static void removeMap(){
+        String A = checkInput("Nhap ten diem A: ");
+        String B = checkInput("Nhap ten diem B: ");
+        // TODO (Nguoi 2): goi PathFinder.dijkstra(g, s, t) va in ket qua
+        System.out.println("Xoa duong tu " + A + " den " + B);
+    }
+
+    private static void BFS(){
+        String start = checkInput("Nhap diem xuat phat: ");
+        String end = checkInput("Nhap diem ket thuc: ");
+        // PathFinder.BFS(g, s, t);
+        System.out.println("tim duong di it nhat tu: " + start + " den " + end);
+    }
+
+    private static void viaPoint(){
+        String start = checkInput("Nhap diem xuat phat: ");
+        String point = checkInput("Nhap diem phai di qua: ");
+        String end = checkInput("Nhap diem ket thuc: ");
+        // PathFinder.viaPoint(g, s, m, t);
+        System.out.println("tim duong tu " + start + " qua " + point + " den " + end);
+    }
+    private static void printGraph(){
+        // TODO (Nguoi 1): goi g.printGraph()
+        System.out.println("Hien thi ban do");
+    }
+    private static void Dijkstra() {
+        String start = checkInput("Nhap diem xuat phat: ");
+        String end = checkInput("Nhap diem dich: ");
+
+        // TODO (Nguoi 2): goi PathFinder.dijkstra(g, s, t) va in ket qua
+        System.out.printf("Tim duong ngan nhat (km): %s -> %s%n", start, end);
     }
     
     public static void main(String[] args){
@@ -62,7 +95,36 @@ public class Main {
             printMenu();
             System.out.print("Chon 1 so (0-7): ");
             String choice = sc.nextLine().trim();
-
+            
+            switch(choice){
+                case "1":
+                    readMap();
+                    break;
+                case "2":
+                    Add_Update_Map();
+                    break;
+                case "3":
+                    removeMap();
+                    break;
+                case "4":
+                    Dijkstra();
+                    break;
+                case "5":
+                    BFS();
+                    break;
+                case "6":
+                    viaPoint();
+                    break;
+                case "7":
+                    printGraph();
+                    break;
+                case "0":
+                    System.out.println("Tam biet");
+                    sc.close();
+                    return;
+                default:
+                System.out.println("So khong hop le Hay nhap lai");
+            }
         }
     }
 }
