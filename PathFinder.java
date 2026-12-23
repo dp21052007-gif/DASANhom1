@@ -17,12 +17,12 @@ public class PathFinder {
             if(d > dist[u]) continue;
             if(u == t) break;
 
-            for(Graph.Edge e = g.head(u); e != null; e = e.next){
-                double qd = d + e.weight;
-                if(qd < dist[e.to]){
-                    dist[e.to] = qd;
-                    prev[e.to] = u;
-                    heap.insert(e.to, qd);
+            for(Graph.Node e = g.neighbors(u); e != null; e = e.next){
+                double qd = d + e.w;
+                if(qd < dist[e.v]){
+                    dist[e.v] = qd;
+                    prev[e.v] = u;
+                    heap.insert(e.v, qd);
                 }
             }
         }
@@ -43,14 +43,14 @@ public class PathFinder {
     }
 
     public static void Dijkstra(Graph g, int s, int t){
-        double[] dist = new double[g.size()];
-        int[] prev = new int[g.size()];
+        double[] dist = new double[g.nodeCount()];
+        int[] prev = new int[g.nodeCount()];
         
         runDijkstra(g , s, t, dist, prev);
         printPath(dist, prev, t);
     }
     public static void BFS(Graph g, int s, int t){
-        int n = g.size();
+        int n = g.nodeCount();
         boolean[] visit = new boolean[n]; //biến đánh dấu đi qua 1 đỉnh
         int[] prev = new int[n]; //đỉnh cha
         Arrays.fill(prev, -1);
@@ -64,9 +64,9 @@ public class PathFinder {
             if(u == t){
                 break; // trùng với đích đến thì break
             }
-            for(Graph.Edge e = g.head(u); e != null; e = e.next) // duyệt hết các đường nối từ u (đi theo danh sách liên kết)
+            for(Graph.Node e = g.neighbors(u); e != null; e = e.next) // duyệt hết các đường nối từ u (đi theo danh sách liên kết)
                 {
-                int v = e.to; // đỉnh nối với u
+                int v = e.v; // đỉnh nối với u
                 if(!visit[v]){
                     visit[v] = true; // đánh dấu đi qua
                     prev[v] = u; // lưu đỉnh đằng trước u
@@ -90,7 +90,7 @@ public class PathFinder {
         System.out.println("So doan: "+ count);
     }
     public static void viaPoint(Graph g, int s, int m, int t){
-        int n = g.size();
+        int n = g.nodeCount();
         // chạy dijkstra từ đầu đến điểm bắt buộc
         double[] way1 = new double[n];
         int[] prev1 = new int[n];
