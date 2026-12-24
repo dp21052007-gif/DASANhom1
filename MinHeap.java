@@ -42,7 +42,7 @@ public class MinHeap {
         }
     }
 
-    public double minkey(){
+    public double minKey(){
         if(size == 0) throw new IllegalStateException("Heap rong");
         return keys[0];
     }
