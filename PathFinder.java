@@ -11,7 +11,7 @@ public class PathFinder {
         heap.insert(s, 0);
 
         while(!heap.isEmpty()){
-            double d = heap.minkey();
+            double d = heap.minKey();
             int u = heap.extractMin();
 
             if(d > dist[u]) continue;
@@ -42,7 +42,7 @@ public class PathFinder {
         System.out.println("Do dai: " + dist[t] + "km");
     }
 
-    public static void Dijkstra(Graph g, int s, int t){
+    public static void dijkstra(Graph g, int s, int t){
         double[] dist = new double[g.nodeCount()];
         int[] prev = new int[g.nodeCount()];
         
@@ -83,7 +83,7 @@ public class PathFinder {
         int count = 0;
         for(int v = prev[t]; v != -1; v = prev[v]) // vòng lặp đi từ cuối lên đầu để đếm số đường đi
             {
-            way = v + "->" + t;
+            way = v + "->" + way;
             count++;
         }
         System.out.println("Duong di: "+ way);
