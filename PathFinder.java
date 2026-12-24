@@ -119,14 +119,4 @@ public class PathFinder {
         System.out.println("Duong di: " + way);
         System.out.println("Do dai: " + (way1[m] + way2[t]) + "km");
     }
-/* test Dijsktra
-public static void main(String[] args){
-        Graph g = new Graph(4);
-        g.addRoad(0, 1, 4);
-        g.addRoad(0, 2, 1);
-        g.addRoad(2, 1, 2);
-        g.addRoad(1, 3, 5);
-
-        Dijkstra(g, 0, 3);
-    } */
 }

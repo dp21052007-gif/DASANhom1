@@ -1,9 +1,10 @@
+import java.util.NoSuchElementException;
 public class IntQueue {
     private int[] data; // lưu các phần tử ID của các đỉnh trong đồ thị
-    private int frontQueue; // số phần tử đầu hàng đợi
+    private int frontQueue; // vị trí của phần tử đầu hàng đợi
     private int size; // số lượng phần tử đang có trong queue
 
-    // hàm khởi tạo sức chứa 16
+    /// khởi tạo sức chứa ban đầu (mặc định 16 nếu capacity < 1)
     public IntQueue(int capacity){
         if(capacity < 1){
             capacity = 16;
@@ -47,16 +48,11 @@ public class IntQueue {
     // lấy và xóa phần tử đầu trong Queue
     public int removeFrontQueue(){
         if(size == 0){
-            return -1;
+            throw new NoSuchElementException("Hang cho rong");
         }
         int value = data[frontQueue];
         frontQueue = (frontQueue + 1) % data.length; //đẩy phần tử đầu lên 1 ô, chia lấy dư giúp khi frontQueue đang cuối mảng +1 thì sẽ về lại ô 0 thay vì tràn
         size--;
         return value;
-    }
-
-
-    public static void main(String[] args){
-
     }
 }
