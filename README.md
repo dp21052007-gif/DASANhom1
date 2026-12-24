@@ -2,11 +2,11 @@
 NHÓM : 1
 ĐỀ TÀI: BẢN ĐỒ TÌM ĐƯỜNG - ĐỒ THỊ THUẬT TOÁN DIJKSTRA
 THÀNH VIÊN THAM GIA:
-1.Nguyễn Hoàng Minh
-2.Phạm Hoàng Duy
-3.Phạm Hoàng Dương
-4.Trần Hồng Quân
-5.Nguyễn Duy Thanh
+1.Nguyễn Hoàng Minh - 25133044
+2.Phạm Hoàng Duy - 25133015
+3.Phạm Hoàng Dương - 25133016
+4.Trần Hồng Quân - 25133058
+5.Nguyễn Duy Thanh - 25133063
 ## Yêu cầu
 - JDK 17 trở lên (đã kiểm thử với JDK 21).
 - Python 3 (dùng để chạy gen_map.py sinh 4 bộ dữ liệu đo thực nghiệm map_1000.csv ... map_1000000.csv).
