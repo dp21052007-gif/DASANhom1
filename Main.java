@@ -1,6 +1,9 @@
+import java.io.IOException;
+import java.util.List;
 import java.util.Scanner;
 public class Main {
     private static Scanner sc = new Scanner(System.in);
+    private static Graph g = new Graph();
     private static void printMenu(){
         System.out.println("Cac lua chon cua chuong trinh");
         System.out.println("1. Doc ban do tu file");
@@ -65,17 +68,29 @@ public class Main {
     private static void BFS(){
         String start = checkInput("Nhap diem xuat phat: ");
         String end = checkInput("Nhap diem ket thuc: ");
-        // PathFinder.BFS(g, s, t);
-        System.out.println("tim duong di it nhat tu: " + start + " den " + end);
+        int s = g.getId(start);
+        int t = g.getId(end);
+        if (s == -1 || t == -1) {
+            System.out.println("Khong tim thay dia diem");
+            return;
+        }
+        PathFinder.BFS(g, s, t);
     }
 
     private static void viaPoint(){
         String start = checkInput("Nhap diem xuat phat: ");
         String point = checkInput("Nhap diem phai di qua: ");
         String end = checkInput("Nhap diem ket thuc: ");
-        // PathFinder.viaPoint(g, s, m, t);
-        System.out.println("tim duong tu " + start + " qua " + point + " den " + end);
-    }
+        int s = g.getId(start);
+        int m = g.getId(point);
+        int t = g.getId(end);
+        if (s == -1 || m == -1 || t == -1) {
+            System.out.println("Khong tim thay dia diem");
+            return;
+        }
+        PathFinder.viaPoint(g, s, m, t);
+    
+}
     private static void printGraph(){
         // TODO (Nguoi 1): goi g.printGraph()
         System.out.println("Hien thi ban do");
